@@ -3,12 +3,12 @@
   "model": "tiny",
   "precision": "fp32",
   "latency_ms": {
-    "mean": 1029.5329781999953,
-    "median": 1030.7260745000804,
-    "std": 29.841866306388834,
-    "min": 988.7502589999713,
-    "max": 1085.4070020000108
+    "mean": 1075.8695314998477,
+    "median": 1063.0018100000598,
+    "std": 58.53206286130603,
+    "min": 1015.8404549993065,
+    "max": 1209.2796709994218
   },
-  "memory_mb": 800.78515625,
+  "memory_mb": 809.25390625,
   "text": "And so my fellow Americans ask not what your country can do for you ask what you can do for your country."
 }

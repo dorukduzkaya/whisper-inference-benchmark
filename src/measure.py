@@ -36,3 +36,14 @@ def benchmark(fn, warmup=2, runs=10):
         "runs": runs,
         "raw": timings,
     }
+
+
+def system_snapshot():
+    """Ölçüm anındaki sistem durumunu kaydet."""
+    import platform
+    return {
+        "cpu_percent_before": psutil.cpu_percent(interval=1),
+        "mem_available_mb": psutil.virtual_memory().available / 1024 / 1024,
+        "load_avg": os.getloadavg(),
+        "platform": platform.platform(),
+    }

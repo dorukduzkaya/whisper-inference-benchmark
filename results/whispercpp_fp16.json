@@ -1,0 +1,14 @@
+{
+  "runtime": "whisper.cpp",
+  "model": "tiny",
+  "precision": "fp16",
+  "threads": 4,
+  "latency_ms": {
+    "mean": 896.4865748001102,
+    "median": 889.3135714997698,
+    "std": 26.540039712306996,
+    "min": 864.9662939997143,
+    "max": 937.6540090006529
+  },
+  "text": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country."
+}
