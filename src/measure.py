@@ -47,3 +47,38 @@ def system_snapshot():
         "load_avg": os.getloadavg(),
         "platform": platform.platform(),
     }
+
+
+def benchmark_interleaved(fns, warmup=3, runs=10):
+    """
+    Birden fazla işi tur tur ölçer (sıra etkisini azaltmak için).
+
+    fns: {"isim": fonksiyon, ...}
+    Döner: {"isim": stats_dict, ...}
+    """
+    # Her iş için warm-up
+    for _ in range(warmup):
+        for fn in fns.values():
+            fn()
+
+    timings = {name: [] for name in fns}
+
+    # Tur tur ölç: her turda her iş bir kez
+    for _ in range(runs):
+        for name, fn in fns.items():
+            start = time.perf_counter()
+            fn()
+            timings[name].append(time.perf_counter() - start)
+
+    out = {}
+    for name, ts in timings.items():
+        out[name] = {
+            "mean": statistics.mean(ts),
+            "median": statistics.median(ts),
+            "std": statistics.stdev(ts) if len(ts) > 1 else 0.0,
+            "min": min(ts),
+            "max": max(ts),
+            "runs": runs,
+            "raw": ts,
+        }
+    return out

@@ -1,0 +1,56 @@
+{
+  "system": {
+    "cpu_percent_before": 0.0,
+    "mem_available_mb": 4348.546875,
+    "load_avg": [
+      0.0,
+      0.0400390625,
+      0.06494140625
+    ],
+    "platform": "Linux-5.15.167.4-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+  },
+  "results": [
+    {
+      "runtime": "whisper.cpp",
+      "precision": "fp16",
+      "model_size_mb": 74.1,
+      "threads": 4,
+      "latency_ms": {
+        "mean": 887.6,
+        "median": 891.1,
+        "std": 42.2,
+        "min": 810.4,
+        "max": 928.9
+      },
+      "text": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country."
+    },
+    {
+      "runtime": "whisper.cpp",
+      "precision": "q8_0",
+      "model_size_mb": 41.5,
+      "threads": 4,
+      "latency_ms": {
+        "mean": 739.0,
+        "median": 740.6,
+        "std": 39.4,
+        "min": 673.8,
+        "max": 798.9
+      },
+      "text": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country."
+    },
+    {
+      "runtime": "whisper.cpp",
+      "precision": "q5_0",
+      "model_size_mb": 28.5,
+      "threads": 4,
+      "latency_ms": {
+        "mean": 808.0,
+        "median": 817.4,
+        "std": 36.9,
+        "min": 725.6,
+        "max": 853.3
+      },
+      "text": "And so my fellow Americans ask not what your country can do for you, ask what you can do for your country."
+    }
+  ]
+}

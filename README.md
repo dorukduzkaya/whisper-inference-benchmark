@@ -24,6 +24,8 @@ Runtime comparison (fp32/fp16, 4 threads):
 | PyTorch      | 1076 ms  | 809 MB |
 | whisper.cpp  | 896 ms   | ~220 MB |
 
+![Quantization comparison](results/quantization_comparison.png)
+
 ## Findings
 
 **1. Smaller is not always faster.**
