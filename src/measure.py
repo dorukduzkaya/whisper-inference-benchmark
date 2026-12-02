@@ -1,23 +1,18 @@
-"""Ortak ölçüm yardımcıları: latency, bellek, istatistik."""
+"""Shared timing, memory, and system snapshot helpers."""
 
-import time
-import statistics
 import os
+import statistics
+import time
 import psutil
 
 
 def peak_memory_mb():
-    """Sürecin o ana kadarki en yüksek bellek kullanımı (MB)."""
+    """Current process RSS memory in MB."""
     return psutil.Process(os.getpid()).memory_info().rss / 1024 / 1024
 
 
 def benchmark(fn, warmup=2, runs=10):
-    """
-    fn'i warmup kez ısıtır, sonra runs kez ölçer.
-
-    Döner: dict(mean, median, std, min, max, runs)
-    Süreler saniye cinsinden.
-    """
+    """Run warmup iterations, then return latency summary stats (in seconds) over `runs` executions."""
     for _ in range(warmup):
         fn()
 
@@ -39,8 +34,9 @@ def benchmark(fn, warmup=2, runs=10):
 
 
 def system_snapshot():
-    """Ölçüm anındaki sistem durumunu kaydet."""
+    """Capture baseline CPU load, free memory, and OS info before running benchmarks."""
     import platform
+
     return {
         "cpu_percent_before": psutil.cpu_percent(interval=1),
         "mem_available_mb": psutil.virtual_memory().available / 1024 / 1024,
@@ -50,20 +46,15 @@ def system_snapshot():
 
 
 def benchmark_interleaved(fns, warmup=3, runs=10):
-    """
-    Birden fazla işi tur tur ölçer (sıra etkisini azaltmak için).
-
-    fns: {"isim": fonksiyon, ...}
-    Döner: {"isim": stats_dict, ...}
-    """
-    # Her iş için warm-up
+    """Interleave multiple callables across rounds to minimize cache and thermal ordering bias."""
+    # Warm-up pass
     for _ in range(warmup):
         for fn in fns.values():
             fn()
 
     timings = {name: [] for name in fns}
 
-    # Tur tur ölç: her turda her iş bir kez
+    # Round-robin measurement
     for _ in range(runs):
         for name, fn in fns.items():
             start = time.perf_counter()
